@@ -9,9 +9,18 @@ const path = require('path');
 const app = express();
 const port = process.env.PORT || 3000;
 
+// the server must not start without its HTML files
 // __dirname so the files are found no matter which folder you start node from
-const usersHtml = fs.readFileSync(path.join(__dirname, 'users.html'), 'utf-8');
-const otherHtml = fs.readFileSync(path.join(__dirname, 'other.html'), 'utf-8');
+const usersPath = path.join(__dirname, 'users.html');
+const otherPath = path.join(__dirname, 'other.html');
+
+if (!fs.existsSync(usersPath) || !fs.existsSync(otherPath)) {
+  console.error('Server not started: users.html and other.html must be in the folder');
+  process.exit(1);
+}
+
+const usersHtml = fs.readFileSync(usersPath, 'utf-8');
+const otherHtml = fs.readFileSync(otherPath, 'utf-8');
 
 // middleware 1: runs for every path
 app.use((req, res, next) => {
